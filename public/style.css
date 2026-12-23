@@ -88,11 +88,6 @@ button,
     text-align: left;
   }
 }
-body:has(#editor) {
-  .topbar nav {
-    max-width: 1200px;
-  }
-}
 
 /* settings on the left, the README column (896px) on the right */
 .columns {
@@ -219,9 +214,23 @@ code {
 .landing {
   background: #0b0b0d;
   .wrap {
-    max-width: 1080px;
-    &.narrow {
-      max-width: 680px;
+    max-width: 1200px;
+  }
+}
+#snippets {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  .snippet {
+    width: 100%;
+    code {
+      flex: 1 1 auto;
+      overflow-x: auto;
+      overflow-wrap: normal;
+      white-space: nowrap;
+    }
+    button {
+      flex-shrink: 0;
     }
   }
 }
@@ -404,7 +413,7 @@ footer {
     background: linear-gradient(90deg, transparent, #b1361e, #ecb61366, transparent);
   }
   nav {
-    max-width: 1080px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 12px 20px;
     display: flex;
