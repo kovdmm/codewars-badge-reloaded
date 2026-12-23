@@ -1,20 +1,87 @@
-# codewars-badge
+# codewars-badge-reloaded
 
-SVG badges and a language card with Codewars ranks and XP. No dependencies; runs as Vercel functions.
+SVG badges and cards with Codewars ranks, XP and honor points. The project runs as Vercel functions.
 
-## Deploy
-Import this repository at https://vercel.com/new and press Deploy. No settings or keys are needed.
+## Examples
 
-## Use
+Replace `kovdmm` with your Codewars username, or build a link in the [editor](https://codewars-badge-reloaded.vercel.app/editor).
+
+### Language card
+
+![Codewars](https://codewars-badge-reloaded.vercel.app/api/card?user=kovdmm&limit=6)
+
 ```md
-![Codewars](https://YOUR-APP.vercel.app/api/card?user=kovdmm&limit=12&borderless=true)
-![Rust](https://YOUR-APP.vercel.app/api/badge?user=kovdmm&lang=rust)
+![Codewars](https://codewars-badge-reloaded.vercel.app/api/card?user=kovdmm&limit=6)
 ```
 
-| Parameter | Endpoint | Meaning |
-|---|---|---|
-| `user` | both | Codewars username (required) |
-| `limit` | card | languages shown, 1-30, default 12 |
-| `theme` | card | `dark` (default) or `light` |
-| `borderless` | card | `true` hides the border |
-| `lang` | badge | language key such as `rust` or `csharp`; overall rank if omitted |
+### Compact card
+
+![Codewars](https://codewars-badge-reloaded.vercel.app/api/card?user=kovdmm&compact=true)
+
+```md
+![Codewars](https://codewars-badge-reloaded.vercel.app/api/card?user=kovdmm&compact=true)
+```
+
+### Single badge
+
+![Rust](https://codewars-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=rust)
+
+```md
+![Rust](https://codewars-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=rust)
+```
+
+### Flat badge
+
+![Codewars](https://codewars-badge-reloaded.vercel.app/api/badge?user=kovdmm&height=20)
+
+```md
+![Codewars](https://codewars-badge-reloaded.vercel.app/api/badge?user=kovdmm&height=20)
+```
+
+### Language bar
+
+![Rust](https://codewars-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=rust&style=bar&width=846)
+
+```md
+![Rust](https://codewars-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=rust&style=bar&width=846)
+```
+
+### Activity graph (sample data)
+
+![Activity](public/activity-demo.svg)
+
+```md
+![Activity](https://codewars-badge-reloaded.vercel.app/api/activity?user=kovdmm)
+```
+
+## Parameters
+
+| Parameter         | Endpoint            | Meaning                                                                                                                                                                                                                            |
+| ----------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user`            | all                 | Codewars username (required). The profile must be public                                                                                                                                                                           |
+| `lang`            | all                 | one language, by key such as `rust` or `csharp`. Badge: its rank (overall if omitted). Card: only its row (ignores `limit`, not shown with `compact`). Activity: only kata solved in it                                            |
+| `width`           | all                 | image width in pixels, 50-2000. A wider card, bar or activity graph is stretched with the same text size; a narrower one is scaled down. `846` fills a GitHub profile README. Default: card 495, activity 621, badge fits its text |
+| `height`          | badge               | 16-60, default 28. `20` matches the usual flat badges. For this badge `width` widens the blocks and cannot be narrower than the text                                                                                               |
+| `style`           | badge               | `bar` draws a strip: language, progress to the next rank, current rank and XP                                                                                                                                                      |
+| `theme`           | card, activity, bar | `dark` (default), `light`, or `auto` to follow the viewer's dark/light setting                                                                                                                                                     |
+| `borderless`      | card, activity, bar | `true` hides the border                                                                                                                                                                                                            |
+| `limit`           | card                | languages shown, 1-30, default 12                                                                                                                                                                                                  |
+| `layout`          | card                | `rows` (default) or `grid` to show language ranks as two-column tiles                                                                                                                                                               |
+| `compact`         | card                | `true` shows the header only                                                                                                                                                                                                       |
+| `showProgressBar` | card                | `false` hides the bars                                                                                                                                                                                                             |
+| `weekStart`       | activity            | `monday` puts Sunday in the bottom row; weeks start on Sunday by default                                                                                                                                                           |
+
+## Local Development
+
+```sh
+yarn
+yarn dev # http://localhost:3000, set PORT to change it
+yarn test
+yarn typecheck
+```
+
+## Layout
+
+- `api/` - one Vercel function per image
+- `lib/` - Codewars API client and SVG rendering
+- `public/` - the site: landing page and editor
