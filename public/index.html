@@ -114,7 +114,10 @@
             '<div class="title"><h3></h3><code></code></div><img loading="lazy"><a class="button ghost">Use this</a>';
           box.querySelector("h3").textContent = name;
           box.querySelector("code").textContent = chip;
-          Object.assign(box.querySelector("img"), { src: type === "activity" ? "/activity-demo.svg" : image(type, params), alt: `${name} example` });
+          Object.assign(box.querySelector("img"), {
+            src: type === "activity" ? "/activity-demo.svg" : image(type, params),
+            alt: `${name} example`,
+          });
           const { showProgressBar, ...rest } = params;
           box.querySelector("a").href =
             `/editor?${new URLSearchParams({ type, ...rest, ...(showProgressBar && { nobar: "true" }) })}`;

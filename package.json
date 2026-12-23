@@ -8,8 +8,13 @@
   },
   "scripts": {
     "dev": "tsx watch dev.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "test": "tsx --test test/render.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ci": "yarn format:check && yarn lint && yarn typecheck && yarn test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

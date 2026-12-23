@@ -66,7 +66,7 @@ Replace `kovdmm` with your Codewars username, or build a link in the [editor](ht
 | `theme`           | card, activity, bar | `dark` (default), `light`, or `auto` to follow the viewer's dark/light setting                                                                                                                                                     |
 | `borderless`      | card, activity, bar | `true` hides the border                                                                                                                                                                                                            |
 | `limit`           | card                | languages shown, 1-30, default 12                                                                                                                                                                                                  |
-| `layout`          | card                | `rows` (default) or `grid` to show language ranks as two-column tiles                                                                                                                                                               |
+| `layout`          | card                | `rows` (default) or `grid` to show language ranks as two-column tiles                                                                                                                                                              |
 | `compact`         | card                | `true` shows the header only                                                                                                                                                                                                       |
 | `showProgressBar` | card                | `false` hides the bars                                                                                                                                                                                                             |
 | `weekStart`       | activity            | `monday` puts Sunday in the bottom row; weeks start on Sunday by default                                                                                                                                                           |
@@ -75,9 +75,10 @@ Replace `kovdmm` with your Codewars username, or build a link in the [editor](ht
 
 ```sh
 yarn
-yarn dev # http://localhost:3000, set PORT to change it
-yarn test
-yarn typecheck
+yarn dev # http://localhost:7999, set PORT to change it
+yarn ci # format, lint, typecheck and tests
+yarn format # fix formatting
+yarn lint:fix # fix automatically fixable lint issues
 ```
 
 ## Layout

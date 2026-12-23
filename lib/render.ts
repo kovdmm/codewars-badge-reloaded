@@ -90,11 +90,12 @@ function row(label: string, r: Rank, y: number, t: typeof DARK, total: number, p
   const rankX = progressBar ? 345 + extra : Math.round(total / 2);
   const scoreX = progressBar ? 475 + extra : total - 20;
   return `<text x="20" y="${y + 9}" fill="${t.text}" font-size="13">${esc(label)}</text>
-${progressBar
-      ? `<rect x="140" y="${y}" width="${track}" height="10" rx="5" fill="${t.track}"/>
+${
+  progressBar
+    ? `<rect x="140" y="${y}" width="${track}" height="10" rx="5" fill="${t.track}"/>
 <rect x="140" y="${y}" width="${width}" height="10" rx="5" fill="${color(r.color)}"/>`
-      : ""
-    }
+    : ""
+}
 <text x="${rankX}" y="${y + 9}" fill="${t.text}" font-size="12">${esc(r.name)}</text>
 <text x="${scoreX}" y="${y + 9}" fill="${t.muted}" font-size="12" text-anchor="end">${esc(r.score)} XP</text>`;
 }
