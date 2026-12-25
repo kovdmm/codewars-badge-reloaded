@@ -136,3 +136,21 @@ test("activity counts kata from every page", async (t) => {
   mockApi(t, [{ completedAt: today }], 2);
   assert.match(await call(activity, "user=kovdmm"), /2 kata in the last year/);
 });
+
+test("compact-bar layout draws one bar and percentages of the shown languages", async (t) => {
+  mockApi(t);
+  const svg = await call(card, "user=kovdmm&layout=compact-bar&limit=2");
+  assert.match(svg, /kovdmm: top languages/);
+  assert.strictEqual(svg.match(/<circle /g)?.length, 2);
+  assert.match(svg, />JavaScript 8\d\.\d%</);
+  const shares = [...svg.matchAll(/ (\d+\.\d)%</g)].map((m) => Number(m[1]));
+  assert.ok(Math.abs(shares.reduce((a, b) => a + b, 0) - 100) < 0.2);
+});
+
+test("compact-bar limit defaults to 6 and is capped at 10", async (t) => {
+  mockApi(t);
+  const count = async (query: string) => (await call(card, query)).match(/<circle /g)?.length ?? 0;
+  assert.strictEqual(await count("user=kovdmm&layout=compact-bar"), 6);
+  assert.strictEqual(await count("user=kovdmm&layout=compact-bar&limit=30"), 6);
+  assert.strictEqual(await count("user=kovdmm&layout=compact-bar&limit=3"), 3);
+});
