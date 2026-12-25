@@ -7,6 +7,7 @@ export const GET = (request: Request): Promise<Response> => {
   return svgResponse(async () => {
     const userInfo = await getUser(q.get("user"));
     const borderless = q.get("borderless") === "true";
+    const layout = q.get("layout");
     const compact = q.get("compact") === "true";
     const progressBar = q.get("showProgressBar") !== "false";
 
@@ -15,7 +16,7 @@ export const GET = (request: Request): Promise<Response> => {
       theme: q.get("theme"),
       lang: q.get("lang"),
       width: q.get("width"),
-      layout: q.get("layout") === "grid" ? "grid" : "rows",
+      layout: layout === "grid" || layout === "compact-bar" ? layout : "rows",
       borderless,
       compact,
       progressBar,
