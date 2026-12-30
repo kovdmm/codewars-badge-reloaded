@@ -1,6 +1,5 @@
 import { progress, title, type CompletedKata, type Rank, type User } from "./codewars.js";
-import { langColor } from "./langColors.js";
-import { clamp, roundTo } from "./math.js";
+import { clamp, langColor, roundTo } from "badges-core";
 
 export interface CommonOptions {
   theme?: string | null;
