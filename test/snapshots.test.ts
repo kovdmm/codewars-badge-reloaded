@@ -107,5 +107,5 @@ test("answers match the stored snapshots byte for byte", async (t) => {
 
 test("vercel.json keeps its settings", () => {
   const config = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
-  assert.deepStrictEqual(config, { cleanUrls: true });
+  assert.deepStrictEqual(config, { cleanUrls: true, buildCommand: "pnpm build", outputDirectory: "public" });
 });

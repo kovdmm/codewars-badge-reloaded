@@ -1,0 +1,16 @@
+/* Colors of the Codewars site: everything in style.css that is not neutral */
+:root {
+  --accent: #e0533a;
+  --accent-solid: #b1361e;
+  --accent-note: #ecb613;
+  --page-bg: #0b0b0d;
+  --accent-solid-20: #b1361e33;
+  --gradient-text: linear-gradient(90deg, #e0533a, #ff8a70, #ecb613);
+  --accent-solid-40: #b1361e66;
+  --accent-solid-12: #b1361e1f;
+  --accent-2: #ff8a70;
+  --accent-solid-18: #b1361e2e;
+  --accent-note-40: #ecb61366;
+  --gradient-button: linear-gradient(90deg, #b1361e, #e0533a);
+  --accent-glow: #e0533a40;
+}
