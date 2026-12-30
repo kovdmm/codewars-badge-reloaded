@@ -69,11 +69,12 @@ export const bar = (label: string, r: Rank, options: CommonOptions = {}): string
  */
 export function card(data: User, languages: [key: string, rank: Rank][], options: CardOptions = {}): string {
   const { layout = "rows" } = options;
+  const t = palette(options.theme, THEME);
   if (layout === "compact-bar")
     return shares(
       {
         title: `${cut(data.username, 24)}: top languages`,
-        titleFill: (t) => t.text,
+        titleFill: t.text,
         languages: languages.map(([key, r]) => [title(key), r.score]),
       },
       LOOK,
@@ -83,9 +84,9 @@ export function card(data: User, languages: [key: string, rank: Rank][], options
   return drawCard(
     {
       title: `${data.username} on Codewars`,
-      titleFill: (t) => t.text,
+      titleFill: t.text,
       lead: overall.name,
-      leadFill: () => color(overall.color),
+      leadFill: color(overall.color),
       summary: `${overall.score} XP · honor ${data.honor} · ${data.codeChallenges.totalCompleted} kata`,
       entries: languages.map(([key, r]) => entry(title(key), r)),
     },
@@ -121,7 +122,7 @@ export function activity(username: string, completed: CompletedKata[], options: 
   return drawActivity(
     {
       title: `${username}: ${total} ${key ? `${title(key)} ` : ""}kata in the last year`,
-      titleFill: (p) => p.text,
+      titleFill: t.text,
       cells,
     },
     THEME,
