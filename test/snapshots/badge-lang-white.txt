@@ -1,0 +1,11 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: public, max-age=1800, s-maxage=1800
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183 28" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="183" height="28" font-size="12" font-weight="bold">
+<rect width="183" height="28" rx="4" fill="#24292f"/>
+<rect x="65" width="118" height="28" rx="4" fill="#b0b0b0"/>
+<rect x="65" width="4" height="28" fill="#b0b0b0"/>
+<text x="32.5" y="18" fill="#ffffff" text-anchor="middle">Python</text>
+<text x="124" y="18" fill="#ffffff" text-anchor="middle">8 kyu · 10 XP</text>
+</svg>

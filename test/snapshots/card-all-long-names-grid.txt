@@ -1,0 +1,69 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: public, max-age=1800, s-maxage=1800
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 438" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="495" height="438">
+<rect x="0.5" y="0.5" width="494" height="437" rx="6" fill="#0d1117" stroke="#30363d"/>
+<text x="20" y="32" fill="#c9d1d9" font-size="18" font-weight="bold">kovdmm on Codewars</text>
+<text x="20" y="55" fill="#8b949e" font-size="13"><tspan fill="#3c7ebb" font-weight="bold">4 kyu</tspan> · 1631 XP · honor 1279 · 227 kata</text>
+<rect x="20" y="78" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="32" y="96" fill="#c9d1d9" font-size="13">Haskell</text>
+<rect x="180.5" y="86" width="51" height="22" rx="11" fill="#b1361e"/>
+<text x="206" y="101" fill="#ffffff" font-size="11" text-anchor="middle">1 kyu</text>
+<text x="32" y="117" fill="#8b949e" font-size="11">14000 XP</text>
+<rect x="253.5" y="78" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="265.5" y="96" fill="#c9d1d9" font-size="13">C++</text>
+<rect x="414" y="86" width="51" height="22" rx="11" fill="#866cc7"/>
+<text x="439.5" y="101" fill="#ffffff" font-size="11" text-anchor="middle">2 kyu</text>
+<text x="265.5" y="117" fill="#8b949e" font-size="11">5000 XP</text>
+<rect x="20" y="136" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="32" y="154" fill="#c9d1d9" font-size="13">Go</text>
+<rect x="180.5" y="144" width="51" height="22" rx="11" fill="#866cc7"/>
+<text x="206" y="159" fill="#ffffff" font-size="11" text-anchor="middle">3 kyu</text>
+<text x="32" y="175" fill="#8b949e" font-size="11">2500 XP</text>
+<rect x="253.5" y="136" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="265.5" y="154" fill="#c9d1d9" font-size="13">JavaScript</text>
+<rect x="414" y="144" width="51" height="22" rx="11" fill="#3c7ebb"/>
+<text x="439.5" y="159" fill="#ffffff" font-size="11" text-anchor="middle">4 kyu</text>
+<text x="265.5" y="175" fill="#8b949e" font-size="11">979 XP</text>
+<rect x="20" y="194" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="32" y="212" fill="#c9d1d9" font-size="13">C#</text>
+<rect x="180.5" y="202" width="51" height="22" rx="11" fill="#ecb613"/>
+<text x="206" y="217" fill="#161616" font-size="11" text-anchor="middle">5 kyu</text>
+<text x="32" y="233" fill="#8b949e" font-size="11">241 XP</text>
+<rect x="253.5" y="194" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="265.5" y="212" fill="#c9d1d9" font-size="13">TypeScript</text>
+<rect x="414" y="202" width="51" height="22" rx="11" fill="#ecb613"/>
+<text x="439.5" y="217" fill="#161616" font-size="11" text-anchor="middle">6 kyu</text>
+<text x="265.5" y="233" fill="#8b949e" font-size="11">224 XP</text>
+<rect x="20" y="252" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="32" y="270" fill="#c9d1d9" font-size="13">Rust</text>
+<rect x="180.5" y="260" width="51" height="22" rx="11" fill="#ecb613"/>
+<text x="206" y="275" fill="#161616" font-size="11" text-anchor="middle">6 kyu</text>
+<text x="32" y="291" fill="#8b949e" font-size="11">212 XP</text>
+<rect x="253.5" y="252" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="265.5" y="270" fill="#c9d1d9" font-size="13">Ruby</text>
+<rect x="414" y="260" width="51" height="22" rx="11" fill="#b0b0b0"/>
+<text x="439.5" y="275" fill="#161616" font-size="11" text-anchor="middle">7 kyu</text>
+<text x="265.5" y="291" fill="#8b949e" font-size="11">37 XP</text>
+<rect x="20" y="310" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="32" y="328" fill="#c9d1d9" font-size="13">Python</text>
+<rect x="180.5" y="318" width="51" height="22" rx="11" fill="#b0b0b0"/>
+<text x="206" y="333" fill="#161616" font-size="11" text-anchor="middle">8 kyu</text>
+<text x="32" y="349" fill="#8b949e" font-size="11">10 XP</text>
+<rect x="253.5" y="310" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="265.5" y="328" fill="#c9d1d9" font-size="13">Averyverylonglanguagenamethatdoesnotfit</text>
+<rect x="414" y="318" width="51" height="22" rx="11" fill="#b0b0b0"/>
+<text x="439.5" y="333" fill="#161616" font-size="11" text-anchor="middle">8 kyu</text>
+<text x="265.5" y="349" fill="#8b949e" font-size="11">9 XP</text>
+<rect x="20" y="368" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="32" y="386" fill="#c9d1d9" font-size="13">Lua</text>
+<rect x="180.5" y="376" width="51" height="22" rx="11" fill="#555555"/>
+<text x="206" y="391" fill="#ffffff" font-size="11" text-anchor="middle">8 kyu</text>
+<text x="32" y="407" fill="#8b949e" font-size="11">5 XP</text>
+<rect x="253.5" y="368" width="221.5" height="48" rx="6" fill="#21262d"/>
+<text x="265.5" y="386" fill="#c9d1d9" font-size="13">Swift</text>
+<rect x="414" y="376" width="51" height="22" rx="11" fill="#b0b0b0"/>
+<text x="439.5" y="391" fill="#ffffff" font-size="11" text-anchor="middle">8 kyu</text>
+<text x="265.5" y="407" fill="#8b949e" font-size="11">4 XP</text>
+</svg>

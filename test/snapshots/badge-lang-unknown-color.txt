@@ -1,0 +1,11 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: public, max-age=1800, s-maxage=1800
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 28" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="168" height="28" font-size="12" font-weight="bold">
+<rect width="168" height="28" rx="4" fill="#24292f"/>
+<rect x="58" width="110" height="28" rx="4" fill="#b0b0b0"/>
+<rect x="58" width="4" height="28" fill="#b0b0b0"/>
+<text x="29" y="18" fill="#ffffff" text-anchor="middle">Swift</text>
+<text x="113" y="18" fill="#ffffff" text-anchor="middle">8 kyu · 4 XP</text>
+</svg>

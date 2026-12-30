@@ -1,0 +1,11 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: public, max-age=1800, s-maxage=1800
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 20" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="182" height="20" font-size="11" font-weight="normal">
+<rect width="182" height="20" rx="3" fill="#24292f"/>
+<rect x="67" width="115" height="20" rx="3" fill="#3c7ebb"/>
+<rect x="67" width="3" height="20" fill="#3c7ebb"/>
+<text x="33.5" y="14" fill="#ffffff" text-anchor="middle">Codewars</text>
+<text x="124.5" y="14" fill="#ffffff" text-anchor="middle">4 kyu · 1631 XP</text>
+</svg>

@@ -1,0 +1,36 @@
+status: 200
+content-type: image/svg+xml; charset=utf-8
+cache-control: public, max-age=1800, s-maxage=1800
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 190" font-family="Segoe UI, Helvetica, Arial, sans-serif" width="495" height="190">
+<clipPath id="bar"><rect x="25" y="55" width="445" height="8" rx="4"/></clipPath>
+<rect x="0.5" y="0.5" width="494" height="189" rx="6" fill="#0d1117" stroke="#30363d"/>
+<text x="25" y="35" fill="#c9d1d9" font-size="18" font-weight="bold">kovdmm: top languages</text>
+<rect x="25" y="55" width="445" height="8" rx="4" fill="#21262d"/>
+<g clip-path="url(#bar)">
+<rect x="25" y="55" width="268.62" height="8" fill="#5e5086"/>
+<rect x="293.62" y="55" width="95.93" height="8" fill="#f34b7d"/>
+<rect x="389.55" y="55" width="47.97" height="8" fill="#00add8"/>
+<rect x="437.52" y="55" width="18.78" height="8" fill="#f1e05a"/>
+<rect x="456.3" y="55" width="4.62" height="8" fill="#178600"/>
+<rect x="460.92" y="55" width="4.3" height="8" fill="#3178c6"/>
+<rect x="465.22" y="55" width="4.07" height="8" fill="#dea584"/>
+<rect x="469.29" y="55" width="0.71" height="8" fill="#701516"/>
+</g>
+<circle cx="30" cy="86" r="5" fill="#5e5086"/>
+<text x="40" y="90" fill="#c9d1d9" font-size="12">Haskell 60.4%</text>
+<circle cx="30" cy="111" r="5" fill="#f34b7d"/>
+<text x="40" y="115" fill="#c9d1d9" font-size="12">C++ 21.6%</text>
+<circle cx="30" cy="136" r="5" fill="#00add8"/>
+<text x="40" y="140" fill="#c9d1d9" font-size="12">Go 10.8%</text>
+<circle cx="30" cy="161" r="5" fill="#f1e05a"/>
+<text x="40" y="165" fill="#c9d1d9" font-size="12">JavaScript 4.2%</text>
+<circle cx="252.5" cy="86" r="5" fill="#178600"/>
+<text x="262.5" y="90" fill="#c9d1d9" font-size="12">C# 1.0%</text>
+<circle cx="252.5" cy="111" r="5" fill="#3178c6"/>
+<text x="262.5" y="115" fill="#c9d1d9" font-size="12">TypeScript 1.0%</text>
+<circle cx="252.5" cy="136" r="5" fill="#dea584"/>
+<text x="262.5" y="140" fill="#c9d1d9" font-size="12">Rust 0.9%</text>
+<circle cx="252.5" cy="161" r="5" fill="#701516"/>
+<text x="262.5" y="165" fill="#c9d1d9" font-size="12">Ruby 0.2%</text>
+</svg>
