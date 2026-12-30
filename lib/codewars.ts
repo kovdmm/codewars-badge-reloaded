@@ -117,3 +117,14 @@ export async function getCompleted(user: string | null): Promise<CompletedKata[]
   const rest = await Promise.all(pageNumbers.map((page) => load(page)));
   return [first, ...rest].flatMap((p) => p.data);
 }
+
+/** Languages sorted by score, largest first, by the key Codewars uses (such as "csharp") */
+export const topLanguages = (data: User): [key: string, rank: Rank][] =>
+  Object.entries(data.ranks.languages).sort((a, b) => b[1].score - a[1].score);
+
+/** Finds a language by key, ignoring case */
+export function findLanguage(data: User, name: string): [key: string, rank: Rank] | undefined {
+  const key = name.toLowerCase();
+  const rank = Object.hasOwn(data.ranks.languages, key) ? data.ranks.languages[key] : undefined;
+  return rank && [key, rank];
+}
