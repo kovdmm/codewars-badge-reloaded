@@ -38,6 +38,8 @@ const COLORS: Record<string, string> = {
   black: "#555555",
   red: "#b1361e",
 };
+/** Color of the activity squares when `color` is missing or unknown: the red of Codewars */
+const ACTIVITY_COLOR = "red";
 const color = (name: string) => COLORS[name] ?? COLORS.white!;
 
 const THEME: Theme = {
@@ -104,7 +106,7 @@ export function card(data: User, languages: [key: string, rank: Rank][], options
  */
 export function activity(username: string, completed: CompletedKata[], options: ActivityOptions = {}): string {
   const { theme, lang } = options;
-  const colors = activityTheme(THEME, options.color);
+  const colors = activityTheme(THEME, options.color, ACTIVITY_COLOR);
   const t = palette(theme, colors);
   // from few to many kata in a day
   const shades = activityLevels(t);
@@ -125,7 +127,7 @@ export function activity(username: string, completed: CompletedKata[], options: 
   });
   return drawActivity(
     {
-      title: `${username}: ${key ? `${title(key)} ` : ""}activity`,
+      title: `${username} ${key ? `${title(key)} ` : ""}activity on Codewars`,
       titleFill: t.text,
       lead: `${total} kata`,
       leadFill: t.text,

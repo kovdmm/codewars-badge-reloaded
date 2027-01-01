@@ -80,7 +80,7 @@ test("width resizes and lang keeps one language", async (t) => {
   assert.match(await call(badge, "user=kovdmm&width=300"), /width="300"/);
   assert.match(
     await call(activity, "user=kovdmm&lang=rust"),
-    /Rust activity<\/text>[\s\S]*<tspan [^>]*>1 kata<\/tspan> · 1 active day in/,
+    /kovdmm Rust activity on Codewars<\/text>[\s\S]*<tspan [^>]*>1 kata<\/tspan> · 1 active day in/,
   );
   assert.match(await call(activity, "user=kovdmm&lang=ruby"), /<tspan [^>]*>0 kata<\/tspan> · 0 active days in/);
 });
@@ -158,14 +158,14 @@ test("compact-bar limit defaults to 6 and is capped at 10", async (t) => {
   assert.strictEqual(await count("user=kovdmm&layout=compact-bar&limit=3"), 3);
 });
 
-test("color picks the squares; an unknown color is the default, blue", async (t) => {
+test("color picks the squares; an unknown color is the default, red", async (t) => {
   mockApi(t, [{ completedAt: today }], 1);
   const fills = async (query: string) =>
     new Set([...(await call(activity, query)).matchAll(/width="9" height="9" rx="2" fill="(#\w+)"/g)].map((m) => m[1]));
-  const blue = await fills("user=kovdmm");
-  assert.ok(blue.has("#0c2d6b"));
+  const red = await fills("user=kovdmm");
+  assert.ok(red.has("#7a2a1c"));
   for (const color of ["nope", "__proto__", "BLUE", ""])
-    assert.deepStrictEqual(await fills(`user=kovdmm&color=${color}`), blue, color);
-  assert.ok((await fills("user=kovdmm&color=red")).has("#7a2a1c"));
-  assert.ok((await fills("user=kovdmm&color=red&theme=light")).has("#ffc1b5"));
+    assert.deepStrictEqual(await fills(`user=kovdmm&color=${color}`), red, color);
+  assert.ok((await fills("user=kovdmm&color=blue")).has("#0c2d6b"));
+  assert.ok((await fills("user=kovdmm&color=blue&theme=light")).has("#b6d9fb"));
 });
