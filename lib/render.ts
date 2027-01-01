@@ -1,6 +1,8 @@
 import {
   activity as drawActivity,
   activityDays,
+  activityLevels,
+  activityTheme,
   badge as drawBadge,
   card as drawCard,
   cut,
@@ -95,9 +97,6 @@ export function card(data: User, languages: [key: string, rank: Rank][], options
   );
 }
 
-/** Four shades of red, from few to many kata in a day */
-const SHADES = ["#7a2a1c", "#b1361e", "#e0533a", "#ff8a70"];
-
 /**
  * Renders an activity heatmap: kata solved per day (UTC) over the last year.
  * @param username The username of the Codewars user
@@ -105,7 +104,10 @@ const SHADES = ["#7a2a1c", "#b1361e", "#e0533a", "#ff8a70"];
  */
 export function activity(username: string, completed: CompletedKata[], options: ActivityOptions = {}): string {
   const { theme, lang } = options;
-  const t = palette(theme, THEME);
+  const colors = activityTheme(THEME, options.color);
+  const t = palette(theme, colors);
+  // from few to many kata in a day
+  const shades = activityLevels(t);
   const key = lang?.toLowerCase();
   const counts = new Map<string, number>();
   for (const { completedAt, completedLanguages } of completed) {
@@ -114,18 +116,23 @@ export function activity(username: string, completed: CompletedKata[], options: 
     counts.set(day, (counts.get(day) ?? 0) + 1);
   }
   let total = 0;
+  let days = 0;
   const cells = activityDays(options).map((day) => {
     const n = counts.get(day) ?? 0;
     total += n;
-    return { paint: `fill="${n ? SHADES[Math.min(n, SHADES.length) - 1] : t.track}"`, tip: `${day}: ${n}` };
+    if (n) days++;
+    return { paint: `fill="${n ? shades[Math.min(n, shades.length) - 1] : t.track}"`, tip: `${day}: ${n}` };
   });
   return drawActivity(
     {
-      title: `${username}: ${total} ${key ? `${title(key)} ` : ""}kata in the last year`,
+      title: `${username}: ${key ? `${title(key)} ` : ""}activity`,
       titleFill: t.text,
+      lead: `${total} kata`,
+      leadFill: t.text,
+      summary: `${days} active ${days === 1 ? "day" : "days"} in the last year`,
       cells,
     },
-    THEME,
+    colors,
     options,
   );
 }

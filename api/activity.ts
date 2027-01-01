@@ -12,6 +12,7 @@ export const GET = (request: Request): Promise<Response> => {
     return activity(user!, completed, {
       theme: q.get("theme"),
       lang: q.get("lang"),
+      color: q.get("color"),
       weekStart: q.get("weekStart"),
       width: q.get("width"),
       borderless,

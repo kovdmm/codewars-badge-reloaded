@@ -64,7 +64,7 @@ test("only successful images are cached", async (t) => {
 test("a wider image is laid out, not scaled", async (t) => {
   mockApi(t);
   assert.match(await call(card, "user=kovdmm&width=846"), /viewBox="0 0 846 246"[^>]* width="846" height="246">/);
-  assert.match(await call(activity, "user=kovdmm&width=846"), /viewBox="0 0 846 171"[^>]* width="846" height="171">/);
+  assert.match(await call(activity, "user=kovdmm&width=846"), /viewBox="0 0 846 191"[^>]* width="846" height="191">/);
   assert.match(await call(card, "user=kovdmm&width=330"), /viewBox="0 0 495 246"[^>]* width="330" height="164">/);
 });
 
@@ -78,8 +78,11 @@ test("width resizes and lang keeps one language", async (t) => {
   assert.match(await call(card, "user=kovdmm&width=99999"), /width="2000"/);
   assert.match(await call(card, "user=kovdmm&width=abc"), /width="495"/);
   assert.match(await call(badge, "user=kovdmm&width=300"), /width="300"/);
-  assert.match(await call(activity, "user=kovdmm&lang=rust"), /1 Rust kata/);
-  assert.match(await call(activity, "user=kovdmm&lang=ruby"), /0 Ruby kata/);
+  assert.match(
+    await call(activity, "user=kovdmm&lang=rust"),
+    /Rust activity<\/text>[\s\S]*<tspan [^>]*>1 kata<\/tspan> · 1 active day in/,
+  );
+  assert.match(await call(activity, "user=kovdmm&lang=ruby"), /<tspan [^>]*>0 kata<\/tspan> · 0 active days in/);
 });
 
 test("hiding progress bars reflows rank and score columns", async (t) => {
@@ -134,7 +137,7 @@ test("badge takes its own width and height", async (t) => {
 
 test("activity counts kata from every page", async (t) => {
   mockApi(t, [{ completedAt: today }], 2);
-  assert.match(await call(activity, "user=kovdmm"), /2 kata in the last year/);
+  assert.match(await call(activity, "user=kovdmm"), /<tspan [^>]*>2 kata<\/tspan> · 1 active day in the last year/);
 });
 
 test("compact-bar layout draws one bar and percentages of the shown languages", async (t) => {
@@ -153,4 +156,16 @@ test("compact-bar limit defaults to 6 and is capped at 10", async (t) => {
   assert.strictEqual(await count("user=kovdmm&layout=compact-bar"), 6);
   assert.strictEqual(await count("user=kovdmm&layout=compact-bar&limit=30"), 6);
   assert.strictEqual(await count("user=kovdmm&layout=compact-bar&limit=3"), 3);
+});
+
+test("color picks the squares; an unknown color is the default, blue", async (t) => {
+  mockApi(t, [{ completedAt: today }], 1);
+  const fills = async (query: string) =>
+    new Set([...(await call(activity, query)).matchAll(/width="9" height="9" rx="2" fill="(#\w+)"/g)].map((m) => m[1]));
+  const blue = await fills("user=kovdmm");
+  assert.ok(blue.has("#0c2d6b"));
+  for (const color of ["nope", "__proto__", "BLUE", ""])
+    assert.deepStrictEqual(await fills(`user=kovdmm&color=${color}`), blue, color);
+  assert.ok((await fills("user=kovdmm&color=red")).has("#7a2a1c"));
+  assert.ok((await fills("user=kovdmm&color=red&theme=light")).has("#ffc1b5"));
 });
