@@ -54,7 +54,7 @@ Replace `kovdmm` with your Codewars username, or build a link in the [editor](ht
 ![Rust](https://codewars-badge-reloaded.vercel.app/api/badge?user=kovdmm&lang=rust&style=bar&width=846)
 ```
 
-### Activity graph (sample data)
+### Activity graph (example: kovdmm activity)
 
 ![Activity](public/activity-demo.svg)
 
