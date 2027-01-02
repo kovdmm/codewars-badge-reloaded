@@ -28,6 +28,6 @@
     "typescript-eslint": "^8.76.0"
   },
   "dependencies": {
-    "badges-core": "github:kovdmm/badges-core#v0.3.0"
+    "badges-core": "github:kovdmm/badges-core#v0.3.1"
   }
 }
